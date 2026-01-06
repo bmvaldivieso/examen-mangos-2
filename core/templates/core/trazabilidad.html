@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Historia del Lote: {{ lote.codigo_trazabilidad }}</h2>
+    
+    <div class="timeline">
+        <div class="timeline-item">
+            <h3>🌱 Origen: Cosecha</h3>
+            <p><strong>Finca:</strong> {{ lote.finca_origen }}</p>
+            <p><strong>Fecha:</strong> {{ lote.fecha_cosecha }}</p>
+            <p><strong>Cantidad:</strong> {{ lote.cantidad_kg }} kg</p>
+        </div>
+
+        {% for proceso in procesos %}
+        <div class="timeline-item">
+            <h3>⚙️ Proceso: {{ proceso.get_tipo_proceso_display }}</h3>
+            <p><strong>Responsable:</strong> {{ proceso.responsable }}</p>
+            <p><strong>Estado:</strong> 
+                {% if proceso.resultado_aprobado %}✅ Aprobado{% else %}❌ Rechazado{% endif %}
+            </p>
+            <small>{{ proceso.fecha_proceso }}</small>
+        </div>
+        {% endfor %}
+
+        <div style="margin-bottom: 20px; margin-left: 20px;">
+            <a href="{% url 'agregar_proceso' lote.id %}" class="btn btn-blue">＋ Agregar Proceso/Calidad</a>
+        </div>
+
+        {% if envio %}
+        <div class="timeline-item">
+            <h3>🚚 Logística: Envío al Cliente</h3>
+            <p><strong>Destino:</strong> {{ envio.destino_supermercado }}</p>
+            <p><strong>Temperatura:</strong> {{ envio.temperatura_transporte }}°C</p>
+            <p><strong>Transporte:</strong> {{ envio.placa_camion }}</p>
+            <p><strong>Salida:</strong> {{ envio.fecha_salida }}</p>
+        </div>
+        {% else %}
+        <div style="margin-left: 20px;">
+            <a href="{% url 'agregar_envio' lote.id %}" class="btn">🚀 Registrar Envío</a>
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}

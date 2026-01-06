@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>Lotes de Cultivo</h2>
+        <a href="{% url 'crear_lote' %}" class="btn">＋ Nuevo Lote (Cosecha)</a>
+    </div>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Finca</th>
+                <th>Fecha Cosecha</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lote in lotes %}
+            <tr>
+                <td><strong>{{ lote.codigo_trazabilidad }}</strong></td>
+                <td>{{ lote.finca_origen }}</td>
+                <td>{{ lote.fecha_cosecha }}</td>
+                <td>
+                    <a href="{% url 'ver_trazabilidad' lote.id %}" class="btn btn-blue">Ver Trazabilidad</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
